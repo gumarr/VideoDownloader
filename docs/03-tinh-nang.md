@@ -26,7 +26,7 @@ Danh sách đầy đủ những gì dự án **đã làm được**, nhóm theo 
 - ✅ Chọn định dạng **MP4** (video) hoặc **MP3** (trích xuất audio chất lượng cao nhất).
 - ✅ Chọn chất lượng video (best / 1080p / 720p / … xuống 144p) với filter format theo chiều cao.
 - ✅ SoundCloud luôn ép sang MP3.
-- ✅ Đặt tên file tùy chỉnh hoặc dùng `%(title)s` mặc định.
+- ✅ Đặt tên file tùy chỉnh hoặc dùng `%(title)s` mặc định (Facebook: `%(title)s [%(id)s]` vì video private đều có title "Facebook").
 - ✅ Merge video+audio sang MP4 bằng ffmpeg.
 - ✅ **Tách audio từ video trong máy** (v1.5.0): sidebar *Tools → Extract Audio* → chọn 1 hoặc nhiều video → tách vào thư mục tạm (`%TEMP%/VideoDownloader-audio`, tự dọn khi mở app) → **sau khi tách** mới hỏi nơi lưu (1 file: Save As; nhiều file: chọn thư mục, trùng tên tự thêm ` (n)`). Hai chế độ: **MP3 320 kbps** (giữ sample rate, kênh, metadata) hoặc **Original (lossless)** — copy nguyên luồng audio, không nén lại (aac→.m4a, opus→.opus, pcm→.wav, … khác→.mka). Có thanh tiến độ từng file và nút Cancel — [audioExtractService.ts](../src/backend/audioExtractService.ts), [AudioExtractor.tsx](../src/renderer/components/AudioExtractor.tsx).
 

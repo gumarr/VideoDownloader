@@ -562,9 +562,15 @@ export async function downloadVideo(
   const outputDir = options.outputDir || app.getPath('downloads');
   // Use custom file name if provided, otherwise default to video title
   // ALWAYS use %(title)s — each task targets a single track URL (playlists are split during fetch)
+  // Facebook: private videos are all titled "Facebook", so add the video ID. Otherwise yt-dlp sees the
+  // first file, skips the rest as "already downloaded" and still exits 0 (reported as completed).
+  // Title is capped at 200 chars so the ID suffix cannot push the name past the 255-char limit.
+  const defaultName = isFacebookUrl(options.url)
+    ? '%(title).200s [%(id)s].%(ext)s'
+    : '%(title)s.%(ext)s';
   const fileNamePart = options.customFileName
     ? `${options.customFileName}.%(ext)s`
-    : '%(title)s.%(ext)s';
+    : defaultName;
   const outputTemplate = path.join(outputDir, fileNamePart);
 
   // Pre-compute expected output path from known data (avoids yt-dlp stdout encoding issues)
